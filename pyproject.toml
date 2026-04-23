@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "c2sar"
+version = "0.1.0"
+description = "SAR/InSAR processing framework with multi-sensor support"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "C2SAR Team"}
+]
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+docs = [
+    "sphinx>=5.0",
+    "sphinx-rtd-theme>=1.0",
+]
+# GDAL / rasterio for DEM and geotiff handling
+gdal = [
+    "gdal>=3.4",
+]
+#isce3 for geo2rdr / coregistration
+isce3 = [
+    "isce3>=2.6.0",
+]
+# Numba for JIT acceleration
+numba = [
+    "numba>=0.55",
+]
+# Time-series InSAR
+timeseries = [
+    "mintpy>=1.3",
+    "pyaps3>=0.3",
+]
+# All optional dependencies
+all = [
+    "gdal>=3.4",
+    "isce3>=2.6.0",
+    "numba>=0.55",
+    "mintpy>=1.3",
+    "pyaps3>=0.3",
+    "h5py>=3.7",
+    "pyyaml>=6.0",
+    "rasterio>=1.3",
+    "pykdtree>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/c2sar/c2sar"
+Documentation = "https://c2sar.readthedocs.io"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["c2sar*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
